@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AURO — كل شئ متاح</title>
+  <meta name="description" content="أورو، مجموعة كيانات متخصصة في التسويق الرقمي، الإنتاج الصوتي، إدارة الفعاليات والحلول الرقمية." />
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ============ NOISE / GRAIN OVERLAY ============ -->
+  <div class="grain"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ============ INTRO EXPERIENCE ============ -->
+  <div id="intro" class="intro">
+    <div class="intro-bg"></div>
+    <canvas id="brain-canvas"></canvas>
+    <div class="intro-word" id="introWord">AURO</div>
+    <div class="intro-ui">
+      <span class="intro-logo">AURO</span>
+      <div class="intro-hint" id="introHint">
+        <span>المس العقل لتبدأ التجربة</span>
+        <i class="hint-line"></i>
+      </div>
+    </div>
+    <div class="intro-loader" id="introLoader">
+      <span class="loader-text">جارِ تحميل التجربة</span>
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+    </div>
+  </div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/images/logo.png" alt="AURO" />
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#hero" data-nav>الرئيسية</a>
+        <a href="#about" data-nav>من نحن</a>
+        <a href="#solar" data-nav>كياناتنا</a>
+        <a href="#services" data-nav>خدماتنا</a>
+        <a href="#contact" data-nav>تواصل معنا</a>
+      </nav>
+      <a href="#contact" class="btn-auro nav-cta">ابدأ مشروعك</a>
+      <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="nav-links-mobile" id="navLinksMobile">
+      <a href="#hero" data-nav>الرئيسية</a>
+      <a href="#about" data-nav>من نحن</a>
+      <a href="#solar" data-nav>كياناتنا</a>
+      <a href="#services" data-nav>خدماتنا</a>
+      <a href="#contact" data-nav>تواصل معنا</a>
+      <a href="#contact" class="btn-auro" style="margin-top:8px;">ابدأ مشروعك</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero">
+      <div class="hero-sky" id="heroSky"></div>
+      <div class="hero-mountains" id="heroMountains"></div>
+      <canvas id="hero-canvas" class="hero-canvas"></canvas>
+      <div class="hero-vignette"></div>
+
+      <div class="hero-content hero-content-solo">
+        <div class="hero-right">
+          <span class="eyebrow-label reveal-up">كل شئ متاح</span>
+
+          <div class="stat-row reveal-up" style="--d:0.1s">
+            <div class="glass-card stat-card">
+              <span class="stat-value" data-count="943">+0</span>
+              <span class="stat-label">مشروع ناجح</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-value" data-count="580">+0</span>
+              <span class="stat-label">عميل سعيد</span>
+            </div>
+          </div>
+
+          <h1 class="hero-headline reveal-up" style="--d:0.2s">
+            نصنع الأثر الرقمي الذي <span class="text-gradient">يتحدث عن علامتك</span> قبل أن تتحدث أنت
+          </h1>
+
+          <p class="hero-sub reveal-up" style="--d:0.3s">
+            استراتيجيات تسويق وإنتاج تدمج الإبداع بالبيانات لتحويل الانتباه إلى نمو حقيقي وقابل للقياس.
+          </p>
+
+          <div class="highlight-grid reveal-up" style="--d:0.4s">
+            <div class="highlight-card">
+              <span class="hc-index">01</span>
+              <h3>استراتيجية مبنية على البيانات</h3>
+              <p>قرارات تسويقية مدعومة بالأرقام لا بالتخمين</p>
+            </div>
+            <div class="highlight-card">
+              <span class="hc-index">02</span>
+              <h3>إنتاج إبداعي متكامل</h3>
+              <p>من الفكرة إلى التنفيذ داخل منظومة واحدة</p>
+            </div>
+            <div class="highlight-card">
+              <span class="hc-index">03</span>
+              <h3>نمو قابل للقياس</h3>
+              <p>نتائج واضحة تُترجم إلى عائد استثماري حقيقي</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue">
+        <span>مرّر للأسفل</span>
+        <i></i>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="about">
+      <div class="about-dark-layer" id="aboutDark"></div>
+      <div class="about-reveal-layer" id="aboutReveal">
+        <div class="about-inner">
+          <div class="about-badge">
+            <span class="badge-number">+14</span>
+            <span class="badge-label">سنوات من الخبرة</span>
+          </div>
+          <p class="about-text">
+            أورو هي شركة استثمارية ديناميكية تضم مجموعة من الكيانات المتخصصة التي تعمل بتناغم في عدة مجالات استراتيجية، حيث نسعى إلى تقديم حلول متكاملة تواكب تطورات السوق بما يشمل التسويق الرقمي، الإنتاج الصوتي، تنظيم وإدارة الفعاليات، والحلول الرقمية الحديثة، مع التركيز على الابتكار، الجودة، وبناء قيمة حقيقية ومستدامة في عالم سريع التغير
+          </p>
+        </div>
+      </div>
+      <div class="about-hint">حرّك الفأرة أو إصبعك لتكشف المحتوى</div>
+    </section>
+
+    <!-- ============ SOLAR SYSTEM ============ -->
+    <section id="solar" class="solar">
+      <div class="section-heading center">
+        <span class="section-label">كياناتنا</span>
+        <h2>منظومة <span class="text-gradient">أورو</span></h2>
+        <p>أربعة كيانات متخصصة تدور في مدار واحد، كل واحد منها يفتح لك عالمًا مختلفًا</p>
+      </div>
+      <div class="solar-wrap">
+        <span class="solar-core">AURO</span>
+        <canvas id="solar-canvas" class="solar-canvas"></canvas>
+      </div>
+      <div class="solar-tooltip" id="solarTooltip"></div>
+    </section>
+
+    <!-- ============ MEDIAMORA ANALYTICS ============ -->
+    <section id="analytics" class="analytics">
+      <div class="section-heading center">
+        <span class="section-label">MediaMora</span>
+        <h2>حلّل <span class="text-gradient">مجالات شغلك</span></h2>
+        <p>شركة رائدة في مجال الإعلان والتسويق الرقمي، نستخدم أساليب مميزة ومدروسة بعناية لزيادة أرباحك وتعزيز معدلات المبيعات</p>
+      </div>
+
+      <div class="analytics-lab">
+        <div class="analytics-tabs" role="tablist" aria-label="مجالات عمل MediaMora">
+          <button class="analytics-tab active" type="button" data-service="web" role="tab" aria-selected="true">
+            <span>تصميم وتطوير المواقع</span>
+            <strong>96%</strong>
+          </button>
+          <button class="analytics-tab" type="button" data-service="brand" role="tab" aria-selected="false">
+            <span>الهوية البصرية التجارية</span>
+            <strong>94%</strong>
+          </button>
+          <button class="analytics-tab" type="button" data-service="marketing" role="tab" aria-selected="false">
+            <span>التسويق الرقمي</span>
+            <strong>97%</strong>
+          </button>
+          <button class="analytics-tab" type="button" data-service="video" role="tab" aria-selected="false">
+            <span>المونتاج وإنتاج الفيديو</span>
+            <strong>93%</strong>
+          </button>
+          <button class="analytics-tab" type="button" data-service="photo" role="tab" aria-selected="false">
+            <span>التصوير الفوتوغرافي</span>
+            <strong>95%</strong>
+          </button>
+        </div>
+
+        <div class="analytics-board" aria-live="polite">
+          <div class="analytics-chart" id="analyticsChart">
+            <div class="chart-bars" id="analyticsBars">
+              <span style="--h: 58%"><i></i></span>
+              <span style="--h: 72%"><i></i></span>
+              <span class="active" style="--h: 96%"><i></i></span>
+              <span style="--h: 68%"><i></i></span>
+              <span style="--h: 84%"><i></i></span>
+            </div>
+            <div class="chart-axis">
+              <span>reach</span>
+              <span>sales</span>
+              <span id="analyticsValue">96%</span>
+            </div>
+          </div>
+          <div class="analytics-copy">
+            <span class="analytics-kicker">Data Pulse</span>
+            <h3 id="analyticsTitle">تصميم وتطوير المواقع</h3>
+            <p id="analyticsText">نحوّل موقعك إلى نقطة بيع ذكية وسريعة، بتجربة استخدام واضحة وواجهة تليق بعلامتك.</p>
+            <div class="analytics-meter">
+              <i id="analyticsMeter" style="width: 96%"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="services">
+      <div class="section-heading center">
+        <span class="section-label">خدماتنا</span>
+        <h2>اختر <span class="text-gradient">مسارك</span></h2>
+      </div>
+
+      <div class="services-grid path-stage">
+        <div class="path-core" aria-hidden="true">
+          <span>AURO</span>
+          <i></i>
+        </div>
+
+        <a href="design.html" class="service-card path-portal path-portal-design" style="--img: url('https://i.postimg.cc/25MfpPV4/service-design.jpg')" data-tilt>
+          <img class="service-media" src="https://i.postimg.cc/25MfpPV4/service-design.jpg" alt="" aria-hidden="true" />
+          <div class="service-overlay"></div>
+          <div class="service-content">
+            <span class="service-index">01</span>
+            <h3>Design</h3>
+            <p>تصميم بصري يترجم هويتك إلى تجربة لا تُنسى</p>
+            <span class="service-arrow">ادخل المسار</span>
+          </div>
+        </a>
+
+        <a href="videos.html" class="service-card path-portal path-portal-videos" style="--img: url('https://i.postimg.cc/y697KYhk/service-videos.jpg')" data-tilt>
+          <img class="service-media" src="https://i.postimg.cc/y697KYhk/service-videos.jpg" alt="" aria-hidden="true" />
+          <div class="service-overlay"></div>
+          <div class="service-content">
+            <span class="service-index">02</span>
+            <h3>Videos</h3>
+            <p>محتوى مرئي سينمائي يوقف التمرير ويصنع الأثر</p>
+            <span class="service-arrow">ادخل المسار</span>
+          </div>
+        </a>
+
+        <a href="sponsor.html" class="service-card path-portal path-portal-sponsor" style="--img: url('https://i.postimg.cc/kg7Jf3bv/service-sponsor.jpg')" data-tilt>
+          <img class="service-media" src="https://i.postimg.cc/kg7Jf3bv/service-sponsor.jpg" alt="" aria-hidden="true" />
+          <div class="service-overlay"></div>
+          <div class="service-content">
+            <span class="service-index">03</span>
+            <h3>Sponsor</h3>
+            <p>شراكات ورعاية تفتح لك أبواب النمو الحقيقي</p>
+            <span class="service-arrow">ادخل المسار</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="contact">
+      <div class="section-heading center">
+        <span class="section-label">تواصل معنا</span>
+        <h2>لنصنع <span class="text-gradient">شيئًا استثنائيًا</span></h2>
+      </div>
+
+      <div class="contact-grid">
+        <form class="contact-form glass-card" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">الاسم</label>
+              <input type="text" id="name" name="name" required />
+              <span class="field-line"></span>
+            </div>
+            <div class="form-field">
+              <label for="phone">رقم الهاتف</label>
+              <input type="tel" id="phone" name="phone" required />
+              <span class="field-line"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" name="email" required />
+            <span class="field-line"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="service">الخدمة المطلوبة</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>اختر خدمة</option>
+              <option>تسويق رقمي</option>
+              <option>إنتاج صوتي</option>
+              <option>تنظيم فعاليات</option>
+              <option>تصميم</option>
+              <option>فيديوهات</option>
+              <option>رعاية</option>
+              <option>أخرى</option>
+            </select>
+            <span class="field-line"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="message">رسالتك</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <span class="field-line"></span>
+          </div>
+
+          <button type="submit" class="btn-auro submit-btn">
+            <span class="btn-text">إرسال الرسالة</span>
+            <span class="btn-loader"></span>
+          </button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="contact-info glass-card">
+          <h3>AURO</h3>
+          <div class="info-row">
+            <span class="info-label">البريد الإلكتروني</span>
+            <a href="mailto:info@auro-eg.com" class="info-value">info@auro-eg.com</a>
+          </div>
+          <div class="info-row">
+            <span class="info-label">الهاتف</span>
+            <a href="tel:+201270514225" class="info-value" dir="ltr">01270514225</a>
+          </div>
+
+          <div class="social-row">
+            <a href="https://wa.me/201270514225" target="_blank" rel="noopener" class="social-btn" aria-label="واتساب">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.02 3.5a8.94 8.94 0 0 0-7.75 13.4L3.5 21l4.22-1.1a8.9 8.9 0 0 0 4.29 1.1h.01a8.94 8.94 0 0 0 6.32-15.32Zm-5.58 13.7h-.01a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.5.66.67-2.44-.18-.28a7.44 7.44 0 0 1 11.65-9.2 7.4 7.4 0 0 1 2.18 5.26 7.45 7.45 0 0 1-7.76 7.2Zm4.08-5.56c-.22-.11-1.32-.65-1.52-.73-.2-.07-.35-.11-.5.11-.15.22-.58.73-.71.88-.13.15-.26.16-.48.06-.22-.11-.94-.35-1.79-1.11-.66-.59-1.11-1.32-1.24-1.54-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.21-.69-1.65-.18-.44-.37-.38-.5-.38h-.43c-.15 0-.39.06-.59.28-.2.22-.78.76-.78 1.85s.8 2.15.91 2.3c.11.15 1.57 2.4 3.8 3.36.53.23.94.37 1.27.47.53.17 1.01.15 1.4.09.43-.06 1.32-.54 1.5-1.06.19-.52.19-.96.13-1.06-.06-.09-.2-.15-.42-.26Z" fill="currentColor"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@auro_agency_?_r=1&_t=ZS-98MFLbg6qVp" target="_blank" rel="noopener" class="social-btn" aria-label="تيك توك">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M16.6 3h-3.2v12.6a2.7 2.7 0 1 1-2.1-2.63V9.68a6 6 0 1 0 5.3 5.96V9.1a7.6 7.6 0 0 0 4.4 1.4V7.3a4.4 4.4 0 0 1-4.4-4.3Z" fill="currentColor"/></svg>
+            </a>
+            <a href="https://www.instagram.com/auro__company?igsh=MXJ0M3htZWo1MTJvcw==" target="_blank" rel="noopener" class="social-btn" aria-label="انستجرام">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0 6.27a2.47 2.47 0 1 1 0-4.94 2.47 2.47 0 0 1 0 4.94Zm4.84-6.43a.89.89 0 1 1-1.77 0 .89.89 0 0 1 1.77 0ZM20 7.29a5.13 5.13 0 0 0-1.4-3.63A5.13 5.13 0 0 0 15 2.26c-1.43-.08-5.7-.08-7.13 0a5.13 5.13 0 0 0-3.6 1.4A5.13 5.13 0 0 0 2.87 7.3c-.08 1.43-.08 5.7 0 7.13a5.13 5.13 0 0 0 1.4 3.63 5.13 5.13 0 0 0 3.6 1.4c1.43.08 5.7.08 7.13 0a5.13 5.13 0 0 0 3.6-1.4 5.13 5.13 0 0 0 1.4-3.63c.08-1.43.08-5.69 0-7.12ZM18.3 16a2.9 2.9 0 0 1-1.64 1.64c-1.13.45-3.83.35-5.09.35s-3.96.1-5.09-.35A2.9 2.9 0 0 1 4.84 16c-.45-1.13-.35-3.83-.35-5.09s-.1-3.96.35-5.09A2.9 2.9 0 0 1 6.48 4.2c1.13-.45 3.83-.35 5.09-.35s3.96-.1 5.09.35c.75.3 1.34.89 1.64 1.64.45 1.13.35 3.83.35 5.09s.1 3.96-.35 5.09Z" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <img src="assets/images/logo.png" alt="AURO" class="footer-logo" />
+    <p>© <span id="year"></span> AURO. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <!-- Import map so bare specifiers (three, gsap...) resolve via CDN, no build step -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://esm.sh/three@0.164.1",
+      "three/addons/": "https://esm.sh/three@0.164.1/examples/jsm/",
+      "gsap": "https://esm.sh/gsap@3.12.5",
+      "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger"
+    }
+  }
+  </script>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

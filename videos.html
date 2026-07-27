@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Videos — AURO</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <section class="coming-soon">
+    <canvas id="cs-canvas"></canvas>
+    <div class="cs-content">
+      <img src="assets/images/logo.png" alt="AURO" class="cs-logo" />
+      <span class="cs-eyebrow">Videos</span>
+      <h1 class="cs-title text-gradient">قريبًا</h1>
+      <p class="cs-sub">نعمل حاليًا على صياغة تجربة فيديو سينمائية. عودة قريبة بمحتوى مرئي يستحق الانتظار.</p>
+      <a href="index.html" class="cs-back">← العودة للرئيسية</a>
+    </div>
+  </section>
+
+  <script type="importmap">
+  { "imports": { "three": "https://esm.sh/three@0.164.1" } }
+  </script>
+  <script type="module">
+    import { initComingSoonScene } from "./js/coming-soon.js";
+    initComingSoonScene();
+  </script>
+</body>
+</html>
