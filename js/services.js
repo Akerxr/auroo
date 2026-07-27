@@ -11,6 +11,9 @@ export function initServices() {
   let isDragging = false;
   let movedThisDrag = false;
   let blockNextClick = false;
+  let lastWheelAt = 0;
+  let touchStartY = 0;
+  let touchMovedStep = false;
   const step = 360 / cards.length;
 
   function normalizeAngle(deg) {
@@ -30,8 +33,17 @@ export function initServices() {
   }
 
   function moveByDirection(direction) {
-    activeIndex = (activeIndex + direction + cards.length) % cards.length;
+    const nextIndex = Math.max(0, Math.min(cards.length - 1, activeIndex + direction));
+    if (nextIndex === activeIndex) return false;
+    activeIndex = nextIndex;
     updateTarget();
+    return true;
+  }
+
+  function canMove(direction) {
+    if (direction > 0) return activeIndex < cards.length - 1;
+    if (direction < 0) return activeIndex > 0;
+    return false;
   }
 
   function startDrag(clientX) {
@@ -47,9 +59,10 @@ export function initServices() {
     dragDeltaX = clientX - dragStartX;
 
     if (Math.abs(dragDeltaX) > 34) {
-      moveByDirection(dragDeltaX > 0 ? 1 : -1);
-      movedThisDrag = true;
-      blockNextClick = true;
+      if (moveByDirection(dragDeltaX > 0 ? 1 : -1)) {
+        movedThisDrag = true;
+        blockNextClick = true;
+      }
     }
   }
 
@@ -94,8 +107,24 @@ export function initServices() {
   window.addEventListener("mouseup", endDrag);
   stage.addEventListener("mouseleave", endDrag);
   stage.addEventListener(
+    "wheel",
+    (e) => {
+      const direction = e.deltaY > 0 ? 1 : -1;
+      if (!canMove(direction)) return;
+
+      e.preventDefault();
+      const now = performance.now();
+      if (now - lastWheelAt < 520) return;
+      lastWheelAt = now;
+      moveByDirection(direction);
+    },
+    { passive: false }
+  );
+  stage.addEventListener(
     "touchstart",
     (e) => {
+      touchMovedStep = false;
+      if (e.touches[0]) touchStartY = e.touches[0].clientY;
       if (e.touches[0]) startDrag(e.touches[0].clientX);
     },
     { passive: true }
@@ -103,9 +132,20 @@ export function initServices() {
   stage.addEventListener(
     "touchmove",
     (e) => {
+      const t = e.touches[0];
+      if (!t) return;
+
+      const deltaY = touchStartY - t.clientY;
+      const scrollDirection = deltaY > 0 ? 1 : -1;
+      if (!touchMovedStep && Math.abs(deltaY) > 42 && canMove(scrollDirection)) {
+        e.preventDefault();
+        moveByDirection(scrollDirection);
+        touchMovedStep = true;
+        blockNextClick = true;
+      }
       if (e.touches[0]) moveDrag(e.touches[0].clientX);
     },
-    { passive: true }
+    { passive: false }
   );
   stage.addEventListener("touchend", endDrag);
   stage.addEventListener("touchcancel", endDrag);

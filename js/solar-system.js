@@ -59,6 +59,7 @@ export function initSolarSystem() {
   const raycaster = new THREE.Raycaster();
   const pointerNDC = new THREE.Vector2(-10, -10);
   let hovered = null;
+  let touchMoved = false;
 
   function updatePointer(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
@@ -82,6 +83,16 @@ export function initSolarSystem() {
     "touchstart",
     (e) => {
       const t = e.touches[0];
+      touchMoved = false;
+      if (t) updatePointer(t.clientX, t.clientY);
+    },
+    { passive: true }
+  );
+  canvas.addEventListener(
+    "touchmove",
+    (e) => {
+      touchMoved = true;
+      const t = e.touches[0];
       if (t) updatePointer(t.clientX, t.clientY);
     },
     { passive: true }
@@ -94,7 +105,7 @@ export function initSolarSystem() {
   }
   canvas.addEventListener("click", handleClick);
   canvas.addEventListener("touchend", () => {
-    if (hovered) window.open(hovered.link, "_blank", "noopener");
+    if (!touchMoved && hovered) window.open(hovered.link, "_blank", "noopener");
   });
 
   function resize() {
