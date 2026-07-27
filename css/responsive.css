@@ -87,7 +87,6 @@
   .solar-wrap { height: 460px; }
   .solar-canvas { height: 460px; }
   .about { padding: 90px 20px; }
-  .about-reveal-layer { opacity: 1; filter: saturate(1.1) brightness(1); }
   .about-text { font-size: 17px; }
   .about-badge { flex-direction: column; align-items: center; gap: 4px; }
   .about-hint { display: none; }

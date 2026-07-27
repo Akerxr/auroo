@@ -373,19 +373,7 @@ section { position: relative; }
   will-change: transform;
 }
 .hero-mountains {
-  position: absolute;
-  inset-inline: -5%;
-  bottom: 34%;
-  height: 40%;
-  z-index: 0;
-  background: linear-gradient(180deg, rgba(20, 8, 40, 0.9), #0e0620);
-  clip-path: polygon(
-    0% 100%, 0% 62%, 6% 48%, 13% 58%, 20% 30%, 28% 52%, 36% 20%,
-    44% 46%, 52% 10%, 60% 40%, 68% 24%, 76% 50%, 84% 18%,
-    92% 44%, 100% 30%, 100% 100%
-  );
-  opacity: 0.85;
-  will-change: transform;
+  display: none !important;
 }
 .hero-canvas {
   position: absolute;

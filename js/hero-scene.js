@@ -188,7 +188,13 @@ export function initHeroScene() {
   });
   const oval = new THREE.Mesh(ovalGeo, ovalMat);
   oval.scale.set(1.15, 0.82, 1.0);
-  oval.position.set(1.6, 1.1, -1.2);
+  function getOvalHome() {
+    const w = window.innerWidth;
+    if (w <= 640) return { x: 0.55, y: 1.35, dragX: 0.72, dragY: 0.72 };
+    if (w <= 900) return { x: 0.95, y: 1.25, dragX: 0.95, dragY: 0.82 };
+    return { x: 1.6, y: 1.1, dragX: 1.35, dragY: 0.95 };
+  }
+  oval.position.set(getOvalHome().x, getOvalHome().y, -1.2);
   scene.add(oval);
 
   // subtle scatter of points behind as stars
@@ -320,8 +326,9 @@ export function initHeroScene() {
 
     oval.rotation.y = t * 0.15 + slime.x * 0.55 + slime.stretchX * 0.45;
     oval.rotation.x = Math.sin(t * 0.3) * 0.1 + slime.y * 0.34 + slime.stretchY * 0.28;
-    oval.position.x = 1.6 + slime.x * 1.35;
-    oval.position.y = 1.1 + Math.sin(t * 0.6) * 0.12 + slime.y * 0.95;
+    const ovalHome = getOvalHome();
+    oval.position.x = ovalHome.x + slime.x * ovalHome.dragX;
+    oval.position.y = ovalHome.y + Math.sin(t * 0.6) * 0.12 + slime.y * ovalHome.dragY;
     oval.scale.x = 1.15 + Math.abs(slime.stretchX) * 0.76 + pointer.drag * 0.16 + pointer.velocity * 0.1;
     oval.scale.y = 0.82 + Math.abs(slime.stretchY) * 0.48 + pointer.drag * 0.08 - pointer.velocity * 0.025;
     oval.scale.z = 1 + pointer.drag * 0.2 + pointer.velocity * 0.12;
