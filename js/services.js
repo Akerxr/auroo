@@ -12,6 +12,8 @@ export function initServices() {
   let movedThisDrag = false;
   let blockNextClick = false;
   let lastWheelAt = 0;
+  let scrollSpinCount = 0;
+  let scrollSpinDirection = 0;
   let touchStartY = 0;
   let touchMovedStep = false;
   const step = 360 / cards.length;
@@ -32,18 +34,35 @@ export function initServices() {
     targetRotation = -activeIndex * step;
   }
 
-  function moveByDirection(direction) {
-    const nextIndex = Math.max(0, Math.min(cards.length - 1, activeIndex + direction));
+  function moveByDirection(direction, { loop = false } = {}) {
+    const nextIndex = loop
+      ? (activeIndex + direction + cards.length) % cards.length
+      : Math.max(0, Math.min(cards.length - 1, activeIndex + direction));
     if (nextIndex === activeIndex) return false;
     activeIndex = nextIndex;
     updateTarget();
     return true;
   }
 
-  function canMove(direction) {
-    if (direction > 0) return activeIndex < cards.length - 1;
-    if (direction < 0) return activeIndex > 0;
-    return false;
+  function consumeScrollSpin(direction) {
+    if (direction !== scrollSpinDirection) {
+      scrollSpinDirection = direction;
+      scrollSpinCount = 0;
+    }
+
+    if (scrollSpinCount >= cards.length) return false;
+    moveByDirection(direction, { loop: true });
+    scrollSpinCount += 1;
+    blockNextClick = true;
+    return true;
+  }
+
+  function resetScrollSpinIfAway() {
+    const rect = stage.getBoundingClientRect();
+    const away = rect.bottom < window.innerHeight * 0.2 || rect.top > window.innerHeight * 0.8;
+    if (!away) return;
+    scrollSpinCount = 0;
+    scrollSpinDirection = 0;
   }
 
   function startDrag(clientX) {
@@ -110,16 +129,25 @@ export function initServices() {
     "wheel",
     (e) => {
       const direction = e.deltaY > 0 ? 1 : -1;
-      if (!canMove(direction)) return;
+      if (direction !== scrollSpinDirection) {
+        scrollSpinDirection = direction;
+        scrollSpinCount = 0;
+      }
+      if (scrollSpinCount >= cards.length) return;
 
-      e.preventDefault();
       const now = performance.now();
-      if (now - lastWheelAt < 520) return;
+      if (now - lastWheelAt < 520) {
+        e.preventDefault();
+        return;
+      }
+
+      if (!consumeScrollSpin(direction)) return;
+      e.preventDefault();
       lastWheelAt = now;
-      moveByDirection(direction);
     },
     { passive: false }
   );
+  window.addEventListener("scroll", resetScrollSpinIfAway, { passive: true });
   stage.addEventListener(
     "touchstart",
     (e) => {
@@ -137,11 +165,9 @@ export function initServices() {
 
       const deltaY = touchStartY - t.clientY;
       const scrollDirection = deltaY > 0 ? 1 : -1;
-      if (!touchMovedStep && Math.abs(deltaY) > 42 && canMove(scrollDirection)) {
+      if (!touchMovedStep && Math.abs(deltaY) > 42 && consumeScrollSpin(scrollDirection)) {
         e.preventDefault();
-        moveByDirection(scrollDirection);
         touchMovedStep = true;
-        blockNextClick = true;
       }
       if (e.touches[0]) moveDrag(e.touches[0].clientX);
     },
